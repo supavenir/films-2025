@@ -1,0 +1,20 @@
+{{ > /partials/header }}
+<h1>Films App</h1>
+<a href="/films/nouveau" class="ui orange button">Ajouter un film</a>
+<ul>
+{{#films}}
+	<li>{{titre}} - {{realisateur}} ({{annee}})</li>
+{{/films}}
+</ul>
+{{#updatedFilm}}
+<script>
+$.toast({
+	  title: 'Ajout/modification de film',
+	  message: 'Le film {{titre}} réalisé par {{realisateur}} a été ajouté.',
+	  showProgress: 'bottom',
+	  classProgress: 'red'
+	})
+	;
+</script>
+{{/updatedFilm}}
+{{ > /partials/footer }}

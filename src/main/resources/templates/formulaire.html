@@ -1,0 +1,27 @@
+{{ > /partials/header }}
+<h1>Films App</h1>
+<h2>Opération</h2>
+{{#film}}
+<form method="post" action="/films" class="ui form">
+	<div class="field">
+		<label>Titre</label>
+		<input type="text" name="titre" value="{{titre}}" placeholder="Entrez le titre">
+	</div>
+	<div class="field">
+		<label>Réalisateur</label>
+		<input type="text" name="titre" value="{{realisateur}}" placeholder="Entrez le réalisateur">
+	</div>
+	<div class="field">
+		<label>Date</label>
+		<input type="number"  min="1900" max="2025" name="annee" value="{{annee}}" placeholder="Année de sortie">
+	</div>
+	<div class="field">
+		<label>Note</label>
+		<input type="number"  min="0" max="5" name="note" value="{{#note}}{{.}}{{/note}}" placeholder="Note">
+	</div>
+	<div class="ui divider"></div>
+	<button class="ui green button">Valider</button>
+	<a href="/films" class="ui button">Annuler</a>
+</form>
+{{/film}}
+{{ > /partials/footer }}
